@@ -15,7 +15,7 @@ import { Product, PRODUCTS } from '../app/data/products';
             <p class="eyebrow">{{ text('O EQUIPAMENTO', 'THE EQUIPMENT') }}</p>
             <h2 id="catalogue-title">{{ text('O teu próximo palhaço.', 'Your next cephalopod jig.') }}</h2>
           </div>
-          <p class="section-intro">{{ text('Explora a série PREDADOR e os modelos CIRCUS e PINTAS. Compara tamanhos, acabamentos e condições de utilização.', 'Explore the PREDADOR series and the CIRCUS and PINTAS models. Compare sizes, finishes and fishing conditions.') }}</p>
+          <p class="section-intro">{{ text('Explora as séries TOTO SUTTE PRO SERIES e PREDADOR e os modelos CIRCUS e PINTAS. Compara tamanhos, acabamentos e características.', 'Explore TOTO SUTTE PRO SERIES, PREDADOR and the CIRCUS and PINTAS models. Compare sizes, finishes and features.') }}</p>
         </div>
         <div class="catalogue-toolbar">
           <div class="filter-group" role="group" [attr.aria-label]="text('Filtrar por modelo', 'Filter by model')">
@@ -31,6 +31,7 @@ import { Product, PRODUCTS } from '../app/data/products';
             <select id="catalogue-size" [value]="selectedSize()" (change)="setSize($event)">
               <option value="all">{{ text('Todos os tamanhos', 'All sizes') }}</option>
               <option value="2.5">2.5 · 10 cm</option><option value="3.0">3.0 · 12 cm</option>
+              <option value="10 cm">TOTO SUTTE · 10 cm</option>
             </select>
           </div>
         </div>
@@ -51,14 +52,14 @@ import { Product, PRODUCTS } from '../app/data/products';
                 @if (product.finish) { <p class="product-finish">{{ text('Acabamento', 'Finish') }}: <strong>{{ product.finish }}</strong></p> }
                 <dl class="product-specs">
                   <div><dt>{{ text('Comprimento', 'Length') }}</dt><dd>{{ product.sizeLength }}</dd></div>
-                  <div><dt>{{ text('Peso', 'Weight') }}</dt><dd>{{ product.weight }}</dd></div>
-                  <div><dt>{{ text('Afundamento', 'Sink rate') }}</dt><dd>{{ product.sinking }}</dd></div>
+                  @if (product.weight) { <div><dt>{{ text('Peso', 'Weight') }}</dt><dd>{{ product.weight }}</dd></div> }
+                  @if (product.sinking) { <div><dt>{{ text('Afundamento', 'Sink rate') }}</dt><dd>{{ product.sinking }}</dd></div> }
                 </dl>
                 <ul class="product-features" [attr.aria-label]="text('Características', 'Features')">
                   @for (featureKey of product.featureKeys; track featureKey) { <li>{{ translate.t(featureKey) }}</li> }
                 </ul>
                 <details class="product-description">
-                  <summary>{{ text('Quando usar este modelo', 'When to use this model') }} <span aria-hidden="true">+</span></summary>
+                  <summary>{{ product.series === 'toto-sutte-pro-series' ? text('Detalhes do modelo', 'Model details') : text('Quando usar este modelo', 'When to use this model') }} <span aria-hidden="true">+</span></summary>
                   <div class="description-content">
                     @for (paragraph of descriptionLines(product); track $index) {
                       <p [class.description-question]="$first">{{ paragraph }}</p>
@@ -163,7 +164,7 @@ import { Product, PRODUCTS } from '../app/data/products';
     @media (max-width: 700px) {
       .products-section { padding-block: 4rem; } .section-header { grid-template-columns: 1fr; gap: 1.25rem; margin-bottom: 2rem; }
       .catalogue-toolbar { align-items: start; flex-direction: column; } .filter-group { width: 100%; }
-      .filter-btn { flex: 1; font-size: .76rem; padding-inline: .65rem; } .size-filter { width: 100%; justify-content: space-between; }
+      .filter-btn { flex: 1 0 auto; white-space: nowrap; font-size: .76rem; padding-inline: .65rem; } .size-filter { width: 100%; justify-content: space-between; }
       .products-grid { gap: 1rem; } .retailers-header { align-items: start; flex-direction: column; gap: 1rem; }
       .retailers-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } .catalogue-cta { padding: 1.5rem; }
     }
@@ -174,7 +175,7 @@ import { Product, PRODUCTS } from '../app/data/products';
 export class ProductsComponent {
   readonly products = PRODUCTS;
   readonly seriesFilters = [
-    { value: 'all', label: '' }, { value: 'predador', label: 'PREDADOR' },
+    { value: 'all', label: '' }, { value: 'toto-sutte-pro-series', label: 'TOTO SUTTE PRO SERIES' }, { value: 'predador', label: 'PREDADOR' },
     { value: 'circus', label: 'CIRCUS' }, { value: 'pintas', label: 'PINTAS' },
   ];
   readonly retailers = [
@@ -182,7 +183,7 @@ export class ProductsComponent {
     { name: 'TomarAventura', url: 'https://www.tomaraventura.pt/pt/248_prochoco' },
     { name: 'Ideal Pesca', url: 'https://idealpesca.pt/loja/amostras-toneiras-palhacos/03-08-19-prochoco' },
     { name: 'Loja do Jaime', url: 'https://lojadojaime.pt/marca/prochoco/' },
-    { name: 'TudoPesca', url: 'https://lojatudopesca.com/36631-prochoco-squid-30-cor-circus.html' },
+    { name: 'TudoPesca', url: 'https://lojatudopesca.com/module/iqitsearch/searchiqit?s=+Prochoco' },
     { name: 'Espingardaria Lúcio', url: 'https://espingardarialucio.com/loja/index.php?id_manufacturer=74&controller=manufacturer' },
     { name: 'Estrela do Mar', url: 'https://www.estreladomar.pt/' },
     { name: 'Nova Pesca', url: 'https://www.facebook.com/novapescas/?locale=pt_PT' },
@@ -194,6 +195,7 @@ export class ProductsComponent {
     { name: 'Fisga Peixe', url: 'https://www.facebook.com/p/Fisgapeixe-100059731135858/?locale=pt_PT' },
   ];
   readonly imageDimensions: Record<number, [number, number]> = {
+    11: [1200, 800], 12: [1200, 800], 13: [1200, 800], 14: [1200, 800], 15: [1200, 800], 16: [1200, 800],
     5: [1200, 800], 6: [1200, 800], 7: [1200, 800], 8: [1200, 800], 9: [1200, 800],
     10: [1200, 800], 1: [958, 677], 2: [1134, 796], 3: [1039, 732], 4: [1042, 729],
   };
@@ -212,7 +214,7 @@ export class ProductsComponent {
   text(pt: string, en: string): string { return this.translate.getLang() === 'en' ? en : pt; }
   setSize(event: Event): void { this.selectedSize.set((event.target as HTMLSelectElement).value); }
   resetFilters(): void { this.selectedSeries.set('all'); this.selectedSize.set('all'); }
-  seriesName(product: Product): string { return product.series === 'predador' ? product.name.split(' - ')[0].replace('PROCHOCO ', '') : 'PROCHOCO SQUID JIGS'; }
+  seriesName(product: Product): string { return product.series === 'predador' || product.series === 'toto-sutte-pro-series' ? product.name.split(' - ')[0].replace('PROCHOCO ', '') : 'PROCHOCO SQUID JIGS'; }
   descriptionLines(product: Product): string[] {
     return (this.translate.getLang() === 'en' ? product.descriptionEn : product.description).split('\n').map(line => line.trim()).filter(Boolean);
   }

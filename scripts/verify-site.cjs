@@ -112,7 +112,7 @@ async function main() {
         assert((await staticPage.locator('meta[name="description"]').getAttribute('content')).length > 40);
         assert.equal(await staticPage.locator('link[rel="canonical"]').getAttribute('href'), `${canonicalOrigin}${route}`);
         const home = route === '/' || route === '/en/';
-        assert.equal(await staticPage.locator('article.product-card').count(), home ? 10 : 0, `Static catalogue at ${route}`);
+        assert.equal(await staticPage.locator('article.product-card').count(), home ? catalogue.length : 0, `Static catalogue at ${route}`);
         if (home) {
           assert.equal(await staticPage.locator('form.contact-form').count(), 1, 'The interactive form has a no-JavaScript fallback marker.');
           assert.equal(await staticPage.locator('form.contact-form').isVisible(), false, 'The inactive form is hidden without JavaScript.');
@@ -175,7 +175,7 @@ async function main() {
       assert.equal(actual.ogDescription, actual.description); assert.equal(actual.ogUrl, actual.canonical[0]);
       assert(actual.types.includes('Organization') && actual.types.includes('WebSite'), `Organization/WebSite at ${route}`);
       if (!home) assert(actual.types.includes('BreadcrumbList'), `Legal page breadcrumbs at ${route}`);
-      assert.equal(actual.products.length, home ? 10 : 0, `Product count at ${route}`);
+      assert.equal(actual.products.length, home ? catalogue.length : 0, `Product count at ${route}`);
       if (home) {
         assert.deepEqual(actual.products.map(product => product.sku).sort(), catalogue.map(product => String(product.id)).sort());
         for (const product of actual.products) {
@@ -274,7 +274,7 @@ async function main() {
     await visit(page);
     await page.locator('.hero-display').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.querySelectorAll('.slide-image')].every(image => image.complete && image.naturalWidth > 0));
-    assert.equal(await page.locator('.photo-slide').count(), 2);
+    assert.equal(await page.locator('.photo-slide').count(), 3);
     assert.equal(await page.getByRole('button', { name: 'Reproduzir slideshow', exact: true }).count(), 1, 'Reduced motion starts playback paused.');
     const photoAssets = await page.locator('.slide-image').evaluateAll(images => images.flatMap(image => [image.src, ...image.srcset.split(',').map(candidate => new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href)]));
     for (const asset of new Set(photoAssets)) {
@@ -284,22 +284,25 @@ async function main() {
       assert.match(response.headers.get('content-type'), /^image\/webp/);
     }
     await waitPhoto(page, 0);
-    assert.equal(await page.locator('.photo-slide.is-active').getAttribute('aria-label'), '1 de 2');
-    assert.match(await page.locator('.slide-caption p').innerText(), /padrões da série PREDADOR/);
+    assert.equal(await page.locator('.photo-slide.is-active').getAttribute('aria-label'), '1 de 3');
+    assert.match(await page.locator('.slide-caption p').innerText(), /TOTO SUTTE PRO SERIES/);
+    assert.match(await page.locator('.photo-slide.is-active img').getAttribute('src'), /toto-sutte-pro-series/);
     await page.getByRole('button', { name: 'Fotografia seguinte', exact: true }).click(); await waitPhoto(page, 1);
+    assert.match(await page.locator('.slide-caption p').innerText(), /padrões da série PREDADOR/);
+    await page.getByRole('button', { name: 'Fotografia seguinte', exact: true }).click(); await waitPhoto(page, 2);
     assert.match(await page.locator('.slide-caption p').innerText(), /pesca ao choco/);
-    assert.equal(await page.locator('.photo-slide.is-active').getAttribute('aria-label'), '2 de 2');
-    await page.getByRole('button', { name: 'Fotografia anterior', exact: true }).click(); await waitPhoto(page, 0);
-    await page.locator('.slide-dot').nth(1).click(); await waitPhoto(page, 1);
-    assert.equal(await page.locator('.slide-dot').nth(1).getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.photo-slide.is-active').getAttribute('aria-label'), '3 de 3');
+    await page.getByRole('button', { name: 'Fotografia anterior', exact: true }).click(); await waitPhoto(page, 1);
+    await page.locator('.slide-dot').nth(2).click(); await waitPhoto(page, 2);
+    assert.equal(await page.locator('.slide-dot').nth(2).getAttribute('aria-pressed'), 'true');
     await page.getByRole('button', { name: 'Fotografia seguinte', exact: true }).focus();
     await page.keyboard.press('ArrowRight'); await waitPhoto(page, 0);
-    assert.equal(await page.locator('.slide-counter').innerText(), '01 / 02');
-    assert.equal(await page.locator('.photo-slide[aria-hidden="true"]').count(), 1);
+    assert.equal(await page.locator('.slide-counter').innerText(), '01 / 03');
+    assert.equal(await page.locator('.photo-slide[aria-hidden="true"]').count(), 2);
 
     for (const width of [320, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
-      for (const photo of [0, 1]) {
+      for (const photo of [0, 1, 2]) {
         await page.locator('.slide-dot').nth(photo).click(); await waitPhoto(page, photo);
         const geometry = await page.locator('.product-visual').evaluate(frame => {
           const box = frame.getBoundingClientRect();
@@ -314,9 +317,11 @@ async function main() {
     }
     await page.setViewportSize({ width: 1440, height: 1000 }); await visit(page, '/en/');
     await waitPhoto(page, 0);
-    assert.equal(await page.locator('.photo-slide.is-active').getAttribute('aria-label'), '1 of 2');
-    assert.equal(await page.locator('.slide-caption p').innerText(), 'The PREDADOR series patterns');
+    assert.equal(await page.locator('.photo-slide.is-active').getAttribute('aria-label'), '1 of 3');
+    assert.equal(await page.locator('.slide-caption p').innerText(), 'TOTO SUTTE PRO SERIES — 10 cm');
     await page.getByRole('button', { name: 'Next photograph', exact: true }).click(); await waitPhoto(page, 1);
+    assert.equal(await page.locator('.slide-caption p').innerText(), 'The PREDADOR series patterns');
+    await page.getByRole('button', { name: 'Next photograph', exact: true }).click(); await waitPhoto(page, 2);
     assert.equal(await page.locator('.slide-caption p').innerText(), 'PROCHOCO jigs for cuttlefish fishing');
     assert.match(await page.locator('.photo-slide.is-active img').getAttribute('alt'), /cuttlefish/i);
 
@@ -331,23 +336,23 @@ async function main() {
       await autoPage.mouse.move(0, 0); await tick(autoPage); await waitPhoto(autoPage, 1);
       await autoPage.locator('.hero-display').hover(); await autoPage.clock.runFor(100);
       const hovered = await index(autoPage); await tick(autoPage); assert.equal(await index(autoPage), hovered, 'Hover pauses automatic changes.');
-      await autoPage.mouse.move(0, 0); await autoPage.clock.runFor(100); await tick(autoPage); await waitPhoto(autoPage, 0);
+      await autoPage.mouse.move(0, 0); await autoPage.clock.runFor(100); await tick(autoPage); await waitPhoto(autoPage, 2);
       await autoPage.locator('.slide-actions .slide-control').first().focus(); await autoPage.clock.runFor(100);
-      await tick(autoPage); assert.equal(await index(autoPage), 0, 'Keyboard focus pauses automatic changes.');
-      await autoPage.locator('header .logo').focus(); await autoPage.clock.runFor(100); await tick(autoPage); await waitPhoto(autoPage, 1);
-      await autoPage.getByRole('button', { name: 'Fotografia seguinte', exact: true }).click(); await waitPhoto(autoPage, 0);
+      await tick(autoPage); assert.equal(await index(autoPage), 2, 'Keyboard focus pauses automatic changes.');
+      await autoPage.locator('header .logo').focus(); await autoPage.clock.runFor(100); await tick(autoPage); await waitPhoto(autoPage, 0);
+      await autoPage.getByRole('button', { name: 'Fotografia seguinte', exact: true }).click(); await waitPhoto(autoPage, 1);
       await autoPage.mouse.move(0, 0); await autoPage.locator('header .logo').focus(); await autoPage.clock.runFor(100);
-      await tick(autoPage, 12500); assert.equal(await index(autoPage), 0, 'Manual navigation stops automatic playback.');
+      await tick(autoPage, 12500); assert.equal(await index(autoPage), 1, 'Manual navigation stops automatic playback.');
       assert.equal(await autoPage.getByRole('button', { name: 'Reproduzir slideshow', exact: true }).count(), 1);
       await autoPage.getByRole('button', { name: 'Reproduzir slideshow', exact: true }).focus();
       await autoPage.keyboard.press('Enter'); await autoPage.mouse.move(0, 0); await autoPage.clock.runFor(100);
       assert(await autoPage.locator('.rotation-control').evaluate(button => document.activeElement === button), 'Explicit keyboard play retains focus.');
-      await tick(autoPage); await waitPhoto(autoPage, 1);
+      await tick(autoPage); await waitPhoto(autoPage, 2);
       await autoPage.evaluate(() => {
         Object.defineProperty(document, 'hidden', { configurable: true, value: true });
         document.dispatchEvent(new Event('visibilitychange'));
       });
-      await autoPage.clock.runFor(100); await tick(autoPage); assert.equal(await index(autoPage), 1, 'Document visibility pauses playback.');
+      await autoPage.clock.runFor(100); await tick(autoPage); assert.equal(await index(autoPage), 2, 'Document visibility pauses playback.');
       await autoPage.evaluate(() => { delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); });
       await autoPage.clock.runFor(100); await tick(autoPage); await waitPhoto(autoPage, 0);
       await autoPage.emulateMedia({ reducedMotion: 'reduce' }); await autoPage.clock.runFor(100);
@@ -364,17 +369,33 @@ async function main() {
   await test('Model/size filters, empty-state recovery, details and product deep links', async () => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await visit(page);
-    await waitCount(page, 10);
-    await page.getByRole('button', { name: 'PREDADOR', exact: true }).click();
-    await waitCount(page, 6); assert.match(await page.locator('.catalogue-count').innerText(), /6 de 10/);
+    await waitCount(page, catalogue.length);
+    await page.getByRole('button', { name: 'TOTO SUTTE PRO SERIES', exact: true }).click();
+    await waitCount(page, 6);
+    assert.deepEqual(await page.locator('.product-info h3').allTextContents(), ['SARDINHA', 'CARANGUEJO', 'CARAPAU', 'SALMONETE', 'SARGO', 'PEIXE REI']);
+    assert.deepEqual(await page.locator('.product-card').evaluateAll(cards => cards.map(card => card.id)), ['product-11', 'product-12', 'product-13', 'product-14', 'product-15', 'product-16']);
+    await page.locator('#catalogue-size').selectOption('10 cm'); await waitCount(page, 6);
+    for (const id of [11, 12, 13, 14, 15, 16]) {
+      const card = page.locator(`#product-${id}`);
+      assert.match(await card.locator('.product-image img').getAttribute('src'), /toto-sutte-pro-series/);
+      assert.deepEqual(await card.locator('.product-specs dd').allTextContents(), ['10 cm', '10g']);
+      assert.equal(await card.locator('.product-finish strong').innerText(), 'GLOW');
+      await card.locator('summary').click();
+      assert.match(await card.locator('.description-content').innerText(), /TOTO SUTTE PRO SERIES/);
+    }
     await page.locator('#catalogue-size').selectOption('3.0'); await waitCount(page, 0);
     assert(await page.locator('.empty-state').isVisible());
-    await page.getByRole('button', { name: 'Ver todos os produtos', exact: true }).click(); await waitCount(page, 10);
+    await page.getByRole('button', { name: 'Ver todos os produtos', exact: true }).click(); await waitCount(page, catalogue.length);
+    await page.getByRole('button', { name: 'PREDADOR', exact: true }).click();
+    await waitCount(page, 6); assert.match(await page.locator('.catalogue-count').innerText(), /6 de 16/);
+    await page.locator('#catalogue-size').selectOption('3.0'); await waitCount(page, 0);
+    assert(await page.locator('.empty-state').isVisible());
+    await page.getByRole('button', { name: 'Ver todos os produtos', exact: true }).click(); await waitCount(page, catalogue.length);
     await page.getByRole('button', { name: 'CIRCUS', exact: true }).click(); await waitCount(page, 2);
     await page.locator('#catalogue-size').selectOption('3.0'); await waitCount(page, 1);
     assert.equal(await page.locator('.product-card').getAttribute('id'), 'product-3');
     await page.evaluate(() => { window.location.hash = 'product-5'; });
-    await waitCount(page, 10); assert(await page.locator('#product-5').isVisible());
+    await waitCount(page, catalogue.length); assert(await page.locator('#product-5').isVisible());
     await page.locator('#product-5 summary').click();
     assert(await page.locator('#product-5 details').getAttribute('open') !== null);
     assert.match(await page.locator('#product-5 .description-content').innerText(), /Quando usar o "cavala japonesa"/);
@@ -391,7 +412,7 @@ async function main() {
     await page.waitForURL(url => routePath(url.pathname) === '/privacy/');
     await page.waitForFunction(() => document.documentElement.lang === 'pt-PT');
     await page.locator('header a[href$="#products"]').click();
-    await page.waitForURL(`${base}/#products`); await waitCount(page, 10);
+    await page.waitForURL(`${base}/#products`); await waitCount(page, catalogue.length);
     assert(await page.locator('#products').isVisible());
     await visit(page, '/en/');
     await page.locator('.hero-buttons a').first().click();

@@ -44,6 +44,7 @@ assert(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8').includes(`Sitemap:
 const missing = fs.readFileSync(path.join(root, '404.html'), 'utf8');
 assert(missing.includes('content="noindex, follow"'), '404 is noindex');
 assert(!missing.includes('rel="canonical"'), '404 has no misleading canonical');
-assert.equal(products.length, 10, 'All ten original catalogue models retained');
+assert.equal(products.length, 16, 'Six TOTO SUTTE models and ten original catalogue models');
+for (let id = 1; id <= 16; id++) assert(products.some(product => product.id === id), `Catalogue model retained: ${id}`);
 for (const product of products) assert(fs.existsSync(path.join(root, product.image)), `Product image exists: ${product.id}`);
 console.log(`Validated ${appRoutes.size} PT/EN pages, 404, unique metadata, hreflang, JSON-LD, sitemap, robots and ${products.length} product assets.`);

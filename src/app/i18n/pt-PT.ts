@@ -24,7 +24,7 @@ const pt = {
   "videos.circus.description": "Acompanha o CIRCUS da PROCHOCO debaixo de água, na pesca ao choco em Setúbal.",
   "hero.video.close": "Fechar vídeo",
   "hero.video.title": "PROCHOCO — vídeo de apresentação dos palhaços de pesca",
-  "hero.collection": "Série PREDADOR",
+  "hero.collection": "Coleção PROCHOCO",
   "hero.image.alt": "Palhaço PROCHOCO PREDADOR 01 Cavala Japonesa, tamanho 2.5, 10 g",
   "hero.features.label": "Características da PROCHOCO",
 
@@ -55,6 +55,8 @@ const pt = {
   "product.spec.sinking": "Afundamento:",
   "product.colorsLabel": "Cores Disponíveis:",
   "product.category.squid": "Toneira \"palhaço\" com chumbo visível",
+  "product.category.toto": "Toneira TOTO SUTTE",
+  "product.feature.holographicScales": "Escama holográfica",
   "product.feature.bkk": "Agulhas premium BKK",
   "product.feature.glow": "Fita que brilha no escuro",
   "product.feature.glowBody": "Corpo que brilha no escuro",

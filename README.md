@@ -1,6 +1,6 @@
 ﻿# PROCHOCO — website e catálogo
 
-Website da PROCHOCO em Angular 20, com componentes standalone e deteção de alterações sem Zone.js. Mantém o catálogo de 10 modelos, os 14 revendedores, os contactos e as páginas legais. Português de Portugal e inglês têm URLs próprias.
+Website da PROCHOCO em Angular 20, com componentes standalone e deteção de alterações sem Zone.js. Catálogo de 16 modelos, incluindo os seis TOTO SUTTE PRO SERIES, os 14 revendedores, os contactos e as páginas legais. Português de Portugal e inglês têm URLs próprias.
 
 O trabalho desta revisão é local. Não foi efetuada uma publicação.
 
@@ -49,7 +49,7 @@ Os cabeçalhos do servidor local não configuram automaticamente os cabeçalhos 
 | --- | --- |
 | `src/main.ts` | Arranque Angular, rotas e carregamento diferido das páginas |
 | `src/components/` | Header, hero, catálogo, marca, contacto, footer, consentimento e páginas legais |
-| `src/assets/products.json` | Fonte única dos 10 modelos e respetivas descrições PT/EN |
+| `src/assets/products.json` | Fonte única dos 16 modelos e respetivas descrições PT/EN |
 | `src/app/data/products.ts` | Tipos e acesso ao mesmo catálogo pela aplicação e pelo SEO |
 | `src/app/i18n/` | Textos da interface PT/EN |
 | `src/app/services/translate.service.ts` | Idioma determinado pelo URL e navegação entre versões |

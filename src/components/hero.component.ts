@@ -29,7 +29,7 @@ import { TranslateService } from '../app/services/translate.service';
               <span>PROCHOCO</span>
               <span>{{ text('GALERIA', 'GALLERY') }}</span>
             </div>
-            <div class="product-visual" [attr.aria-busy]="pendingSlide() !== null">
+            <div class="product-visual" [class.is-catalogue]="activeSlide() === 0" [attr.aria-busy]="pendingSlide() !== null">
               @for (slide of slides; track slide.src; let index = $index) {
                 <div class="photo-slide" [class.is-active]="activeSlide() === index" role="group"
                   [attr.aria-roledescription]="text('diapositivo', 'slide')"
@@ -93,9 +93,11 @@ import { TranslateService } from '../app/services/translate.service';
     .display-top { display: flex; justify-content: space-between; gap: .5rem; padding: 1.2rem 1.5rem; color: #b1c9d0; font-size: .6rem; font-weight: 600; letter-spacing: .13em; border-bottom: 1px solid #38525d; }
     .display-top > span:first-child { color: #73e1cf; }
     .product-visual { background: #0a1c28; position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+    .product-visual.is-catalogue { aspect-ratio: 1242 / 1571; }
     .photo-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
     .photo-slide.is-active { opacity: 1; }
     .product-visual .slide-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .product-visual.is-catalogue .photo-slide.is-active .slide-image { object-fit: cover; }
     .slide-loading { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); padding: .4rem .75rem; border-radius: 4px; background: #071723e6; color: #edf5f6; font-size: .75rem; white-space: nowrap; }
     .display-bottom { padding: 1.2rem 1.5rem .75rem; }
     .display-label { color: #73e1cf; font-size: .6rem; letter-spacing: .15em; }
@@ -150,6 +152,15 @@ export class HeroComponent {
   private readonly loadedSlides = new Set<number>();
   private readonly failedSlides = new Set<number>();
   readonly slides = [
+    {
+      src: 'assets/images/hero/toto-sutte-pro-series.webp',
+      srcset: 'assets/images/hero/toto-sutte-pro-series-640.webp 640w, assets/images/hero/toto-sutte-pro-series.webp 1242w',
+      sizes: '(max-width: 600px) calc(100vw - 34px), (max-width: 850px) 570px, (max-width: 1248px) 44vw, 544px',
+      width: 1242, height: 1571,
+      titlePt: 'TOTO SUTTE PRO SERIES — 10 cm', titleEn: 'TOTO SUTTE PRO SERIES — 10 cm',
+      altPt: 'Seis palhaços TOTO SUTTE PRO SERIES de 10 cm: Sardinha, Caranguejo, Carapau, Salmonete, Sargo e Peixe Rei',
+      altEn: 'Six 10 cm TOTO SUTTE PRO SERIES jigs: Sardinha, Caranguejo, Carapau, Salmonete, Sargo and Peixe Rei',
+    },
     {
       src: 'assets/images/hero/collection-predador.webp',
       srcset: 'assets/images/hero/collection-predador-retouched-640.webp 640w, assets/images/hero/collection-predador.webp 1200w',

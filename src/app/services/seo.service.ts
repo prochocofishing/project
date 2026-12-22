@@ -10,8 +10,8 @@ const ORIGIN = 'https://www.prochoco.com';
 const IMAGE = `${ORIGIN}/assets/images/logo2.png`;
 const DESCRIPTIONS: Record<string, { pt: string; en: string }> = {
   home: {
-    pt: 'Toneiras PROCHOCO para a pesca de cefalópodes: chocos, lulas e polvos. Séries PREDADOR, CIRCUS e PINTAS, tamanhos 2.5 e 3.0. Contactos para revendedores.',
-    en: 'PROCHOCO cephalopod fishing jigs for squid, cuttlefish and octopus. Explore PREDADOR, CIRCUS and PINTAS in sizes 2.5 and 3.0. Retailer and wholesale enquiries.',
+    pt: 'Toneiras PROCHOCO para a pesca de cefalópodes. Conhece TOTO SUTTE PRO SERIES de 10 cm, PREDADOR, CIRCUS e PINTAS. Contactos para revendedores.',
+    en: 'PROCHOCO cephalopod fishing jigs. Discover the 10 cm TOTO SUTTE PRO SERIES, PREDADOR, CIRCUS and PINTAS. Retailer and wholesale enquiries.',
   },
   privacy: {
     pt: 'Saiba que dados a PROCHOCO pode recolher durante a navegação ou através do formulário e como nos contactar sobre a sua privacidade.',
@@ -131,8 +131,8 @@ export class SeoService {
       category: this.translate.t(product.categoryKey), size: product.sizeNumber,
       additionalProperty: [
         { '@type': 'PropertyValue', name: english ? 'Length' : 'Comprimento', value: product.sizeLength },
-        { '@type': 'PropertyValue', name: english ? 'Weight' : 'Peso', value: product.weight },
-        { '@type': 'PropertyValue', name: english ? 'Sink rate' : 'Afundamento', value: product.sinking },
+        ...(product.weight ? [{ '@type': 'PropertyValue', name: english ? 'Weight' : 'Peso', value: product.weight }] : []),
+        ...(product.sinking ? [{ '@type': 'PropertyValue', name: english ? 'Sink rate' : 'Afundamento', value: product.sinking }] : []),
       ],
     });
     return graph;

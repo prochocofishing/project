@@ -1,5 +1,136 @@
 [
   {
+    "id": 11,
+    "name": "PROCHOCO TOTO SUTTE PRO SERIES 01 - SARDINHA",
+    "shortName": "SARDINHA",
+    "series": "toto-sutte-pro-series",
+    "categoryKey": "product.category.toto",
+    "sizeNumber": "10 cm",
+    "sizeLength": "10 cm",
+    "weight": "10g",
+    "sinking": "",
+    "image": "assets/images/products/toto-sutte-pro-series/sardinha.webp",
+    "description": "TOTO SUTTE PRO SERIES 01 - SARDINHA\nPadrão em tons de azul, verde e prateado, inspirado na sardinha.\nToneira de 10 cm com escama holográfica, agulhas premium BKK, fita e corpo que brilham no escuro e olhos Laser.",
+    "descriptionEn": "TOTO SUTTE PRO SERIES 01 - SARDINHA\nA blue, green and silver pattern inspired by sardines.\nA 10 cm cephalopod jig with holographic scales, premium BKK hooks, glow-in-the-dark tape and body, and laser eyes.",
+    "featureKeys": [
+      "product.feature.bkk",
+      "product.feature.glow",
+      "product.feature.glowBody",
+      "product.feature.laser",
+      "product.feature.holographicScales"
+    ],
+    "finish": "GLOW"
+  },
+  {
+    "id": 12,
+    "name": "PROCHOCO TOTO SUTTE PRO SERIES 02 - CARANGUEJO",
+    "shortName": "CARANGUEJO",
+    "series": "toto-sutte-pro-series",
+    "categoryKey": "product.category.toto",
+    "sizeNumber": "10 cm",
+    "sizeLength": "10 cm",
+    "weight": "10g",
+    "sinking": "",
+    "image": "assets/images/products/toto-sutte-pro-series/caranguejo.webp",
+    "description": "TOTO SUTTE PRO SERIES 02 - CARANGUEJO\nPadrão em tons de verde e dourado, inspirado no caranguejo.\nToneira de 10 cm com agulhas premium BKK, fita e corpo que brilham no escuro e olhos Laser.",
+    "descriptionEn": "TOTO SUTTE PRO SERIES 02 - CARANGUEJO\nA green and gold pattern inspired by crabs.\nA 10 cm cephalopod jig with premium BKK hooks, glow-in-the-dark tape and body, and laser eyes.",
+    "featureKeys": [
+      "product.feature.bkk",
+      "product.feature.glow",
+      "product.feature.glowBody",
+      "product.feature.laser"
+    ],
+    "finish": "GLOW"
+  },
+  {
+    "id": 13,
+    "name": "PROCHOCO TOTO SUTTE PRO SERIES 03 - CARAPAU",
+    "shortName": "CARAPAU",
+    "series": "toto-sutte-pro-series",
+    "categoryKey": "product.category.toto",
+    "sizeNumber": "10 cm",
+    "sizeLength": "10 cm",
+    "weight": "10g",
+    "sinking": "",
+    "image": "assets/images/products/toto-sutte-pro-series/carapau.webp",
+    "description": "TOTO SUTTE PRO SERIES 03 - CARAPAU\nPadrão em tons de castanho, azul e dourado, inspirado no carapau.\nToneira de 10 cm com escama holográfica, agulhas premium BKK, fita e corpo que brilham no escuro e olhos Laser.",
+    "descriptionEn": "TOTO SUTTE PRO SERIES 03 - CARAPAU\nA brown, blue and gold pattern inspired by horse mackerel.\nA 10 cm cephalopod jig with holographic scales, premium BKK hooks, glow-in-the-dark tape and body, and laser eyes.",
+    "featureKeys": [
+      "product.feature.bkk",
+      "product.feature.glow",
+      "product.feature.glowBody",
+      "product.feature.laser",
+      "product.feature.holographicScales"
+    ],
+    "finish": "GLOW"
+  },
+  {
+    "id": 14,
+    "name": "PROCHOCO TOTO SUTTE PRO SERIES 04 - SALMONETE",
+    "shortName": "SALMONETE",
+    "series": "toto-sutte-pro-series",
+    "categoryKey": "product.category.toto",
+    "sizeNumber": "10 cm",
+    "sizeLength": "10 cm",
+    "weight": "10g",
+    "sinking": "",
+    "image": "assets/images/products/toto-sutte-pro-series/salmonete.webp",
+    "description": "TOTO SUTTE PRO SERIES 04 - SALMONETE\nPadrão em tons de vermelho, amarelo e prateado, inspirado no salmonete.\nToneira de 10 cm com escama holográfica, agulhas premium BKK, fita e corpo que brilham no escuro e olhos Laser.",
+    "descriptionEn": "TOTO SUTTE PRO SERIES 04 - SALMONETE\nA red, yellow and silver pattern inspired by red mullet.\nA 10 cm cephalopod jig with holographic scales, premium BKK hooks, glow-in-the-dark tape and body, and laser eyes.",
+    "featureKeys": [
+      "product.feature.bkk",
+      "product.feature.glow",
+      "product.feature.glowBody",
+      "product.feature.laser",
+      "product.feature.holographicScales"
+    ],
+    "finish": "GLOW"
+  },
+  {
+    "id": 15,
+    "name": "PROCHOCO TOTO SUTTE PRO SERIES 05 - SARGO",
+    "shortName": "SARGO",
+    "series": "toto-sutte-pro-series",
+    "categoryKey": "product.category.toto",
+    "sizeNumber": "10 cm",
+    "sizeLength": "10 cm",
+    "weight": "10g",
+    "sinking": "",
+    "image": "assets/images/products/toto-sutte-pro-series/sargo.webp",
+    "description": "TOTO SUTTE PRO SERIES 05 - SARGO\nPadrão prateado com riscas escuras, inspirado no sargo.\nToneira de 10 cm com escama holográfica, agulhas premium BKK, fita e corpo que brilham no escuro e olhos Laser.",
+    "descriptionEn": "TOTO SUTTE PRO SERIES 05 - SARGO\nA silver pattern with dark stripes inspired by seabream.\nA 10 cm cephalopod jig with holographic scales, premium BKK hooks, glow-in-the-dark tape and body, and laser eyes.",
+    "featureKeys": [
+      "product.feature.bkk",
+      "product.feature.glow",
+      "product.feature.glowBody",
+      "product.feature.laser",
+      "product.feature.holographicScales"
+    ],
+    "finish": "GLOW"
+  },
+  {
+    "id": 16,
+    "name": "PROCHOCO TOTO SUTTE PRO SERIES 06 - PEIXE REI",
+    "shortName": "PEIXE REI",
+    "series": "toto-sutte-pro-series",
+    "categoryKey": "product.category.toto",
+    "sizeNumber": "10 cm",
+    "sizeLength": "10 cm",
+    "weight": "10g",
+    "sinking": "",
+    "image": "assets/images/products/toto-sutte-pro-series/peixe-rei.webp",
+    "description": "TOTO SUTTE PRO SERIES 06 - PEIXE REI\nPadrão dourado com marcas escuras, inspirado no peixe rei.\nToneira de 10 cm com escama holográfica, agulhas premium BKK, fita e corpo que brilham no escuro e olhos Laser.",
+    "descriptionEn": "TOTO SUTTE PRO SERIES 06 - PEIXE REI\nA gold pattern with dark markings inspired by sand smelt.\nA 10 cm cephalopod jig with holographic scales, premium BKK hooks, glow-in-the-dark tape and body, and laser eyes.",
+    "featureKeys": [
+      "product.feature.bkk",
+      "product.feature.glow",
+      "product.feature.glowBody",
+      "product.feature.laser",
+      "product.feature.holographicScales"
+    ],
+    "finish": "GLOW"
+  },
+  {
     "id": 5,
     "name": "PROCHOCO PREDADOR 01 - CAVALA JAPONESA",
     "categoryKey": "product.category.squid",
